@@ -1,0 +1,238 @@
+2. Assets you should have ready
+Since you already have the puppet model, you have the most important asset. Here's the rest of the asset inventory I'd prepare.
+A. Existing assets — essential
+
+
+
+
+
+
+
+
+
+
+Main character
+- Textures and materials.
+- Rigskeleton if available.
+- Animation clips if available.
+- Character reference images.
+
+
+
+B. Environment assets
+
+
+
+
+
+
+
+
+
+
+Architecture
+
+Cottage, bakery, flower shop, greenhouse, railway station, fences.
+
+
+
+
+
+
+
+
+
+
+
+Props
+
+Benches, lamps, carts, baskets, mailbox, signs, tables.
+
+
+
+
+
+
+
+
+
+
+
+Nature
+
+Trees, flowers, grass, mushrooms, bushes, rocks, leaves.
+
+
+
+
+
+
+
+
+
+
+
+Small objects
+
+Bread, cups, books, tools, food, photographs, letters.
+
+
+
+C. Animation assets
+- Character idle, walk, run and turn.
+- Sitting and standing.
+- Picking up and putting down.
+- Bending and reaching.
+- Opening and closing doors.
+- Petting animals.
+- Inspecting objects.
+- Blinking and facial expressions.
+  
+  D. Audio assets
+- Village ambience.
+- Birds and insects.
+- Wind and leaves.
+- Flowing water.
+- Rain.
+- Footsteps on different surfaces.
+- Door, bell and object interaction sounds.
+- Gentle background music.
+
+Important These are required asset categories, not a requirement to purchase everything. You can create a surprising amount procedurally in Three.js, especially flowers, grass, stones, fences, small props, particles and environmental animations.
+3. Skills to give Claude
+I would not install dozens of random Claude skills. I'd use a small, focused skill set.
+Skill	Purpose	Priority
+Three.js development	3D scene and rendering	Essential
+Blender  GLTF pipeline	Character and model integration	Essential
+Character animation	Puppet movement and blending	Essential
+3D environment art	Village and props	Essential
+Technical art  shaders	Handmade materials and atmosphere	High
+Interaction systems	Object interactions	Essential
+Audio implementation	Ambient and spatial sound	Medium
+Performance optimisation	Smooth desktopmobile experience	High
+
+You can also ask Claude to create reusable project-specific skills
+- puppet-animation character rig, animation and movement rules.
+- storybook-environment miniature architecture and environment rules.
+- world-interactions reusable interaction system.
+- stop-motion-art-direction materials, lighting, camera and animation guidelines.
+This is particularly useful if you plan to expand the village over several development sessions.
+4. Visual references to give Claude
+These are the references I'd explicitly tell Claude to study.
+
+
+
+
+
+
+
+
+
+
+Fantastic Mr. Fox
+
+Primary reference for tactile materials, miniature architecture, fabric, wood and stop-motion character movement.
+
+
+
+
+
+
+
+
+
+
+
+
+Wallace & Gromit
+
+Reference for handmade props, expressive physical animation and charming environmental details.
+
+
+
+
+
+
+
+
+
+
+
+
+Studio Ghibli
+
+Reference for countryside atmosphere, gardens, winding streets and environmental storytelling.
+
+
+
+
+
+
+
+
+
+
+
+
+The Grand Budapest Hotel
+
+Reference for composition, architectural colour palettes and carefully arranged miniature-looking spaces.
+
+
+
+Technical references worth giving Claude
+- Three.js documentation — core rendering and scene development.
+- GLTFLoader — loading your existing character and environment models.
+- AnimationMixer — character animation.
+- Raycaster — detecting interactable objects.
+- Three.js post-processing — atmospheric visual effects.
+- Blender manual — preparing models and animations.
+These are official technical references for the relevant Three.js and Blender workflows. 
+Three.js Docs+2
+
+5. One important recommendation build a vertical slice first
+Before asking Claude to create the whole village, make it build this small scene
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+17
+
+
+
+
+
+
+
+
+
+
+
+The first playable version should contain
+1. One village street.
+2. Three detailed buildings.
+3. One garden.
+4. Your puppet character.
+5. Walking, running and idle animations.
+6. Five working interactions.
+7. Ambient birds, wind and chimney smoke.
+8. A beautiful camera and lighting setup.
+Once this looks genuinely beautiful, expand into the forest, river, railway station and other locations.

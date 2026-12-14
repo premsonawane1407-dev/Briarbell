@@ -1,0 +1,1377 @@
+# PROJECT THE LITTLE THINGS VILLAGE
+## An Interactive Handcrafted Stop-Motion Storybook World
+
+Act as a senior 3D world designer, creative director, Three.js developer, character animator, technical artist and interactive experience designer.
+
+I want to create a beautiful, explorable, miniature countryside village featuring my existing puppet character model.
+
+This is not supposed to look like a typical 3D game, a realistic open-world game, or a generic low-poly environment.
+
+The experience should feel like stepping into a physical stop-motion animated film.
+
+Think of a carefully handcrafted miniature European countryside village, where every building, object, plant, character and environmental detail looks as though it was physically sculpted, painted, stitched, assembled and photographed.
+
+The project should combine
+- Handcrafted stop-motion aesthetics.
+- Whimsical European countryside world-building.
+- A cozy, storybook atmosphere.
+- Expressive puppet animation.
+- Small interactive discoveries.
+- Environmental storytelling.
+- Cinematic camera movements.
+- Subtle magical realism.
+
+The world should feel alive even when the player is doing nothing.
+
+---
+
+# 1. FIRST INSPECT THE EXISTING PROJECT
+
+Before writing code, inspect the entire existing project.
+
+Understand
+- Current framework and build setup.
+- Existing 3D rendering engine.
+- Existing character model and file formats.
+- Available textures, animations, materials and rigs.
+- Existing models, audio files and environmental assets.
+- Existing camera and scene architecture.
+- Existing dependencies and asset-loading pipeline.
+
+I already have the puppet character model and some assets.
+
+IMPORTANT
+- Do not replace my existing character.
+- Do not generate an alternative character.
+- Do not unnecessarily modify the original model.
+- Do not discard existing assets.
+- Preserve the character's proportions, facial features, hair, clothing and identity.
+- Integrate the model into the environment using its existing rig and animations wherever possible.
+
+If the character is not correctly rigged, first assess what animation is possible with the current model and propose the least destructive solution.
+
+If the project already has a framework, work with it.
+
+If starting from scratch, prefer Vite + vanilla Three.js. Do not introduce React or React Three Fiber unless there is a strong architectural reason.
+
+Before implementation, provide
+1. A brief audit of the project.
+2. An inventory of usable assets.
+3. A list of missing assets.
+4. A proposed scene architecture.
+5. A phased implementation plan.
+
+Do not stop after presenting the plan. Begin implementation once the audit is complete.
+
+---
+
+# 2. WORLD BUILDING
+
+## World name The Little Things Village
+
+The setting is a small, secluded European countryside village surrounded by rolling green hills, meadows, a winding forest, a river and distant mountains.
+
+The village should feel like a place that has existed for generations.
+
+It should have its own history, residents, traditions, architecture and little mysteries.
+
+The main theme
+
+A little girl discovers that ordinary places are full of extraordinary little things.
+
+This is a peaceful world, but it should not feel empty or static.
+
+There should always be something happening
+- A cat sleeping on a windowsill.
+- Smoke coming out of a bakery chimney.
+- A shopkeeper arranging flowers.
+- Birds sitting on rooftops.
+- Laundry moving gently in the wind.
+- A bicycle leaning against a fence.
+- Leaves travelling across a cobblestone road.
+- Butterflies moving between flowers.
+- A little stream flowing beneath a wooden bridge.
+
+The environment should reward curiosity.
+
+## Geography and layout
+
+Create one compact, connected village rather than a huge open world.
+
+The world should have a central village square with paths branching into surrounding areas.
+
+Suggested layout
+
+CENTRAL AREA
+- Village square.
+- Small fountain.
+- Bakery.
+- Flower shop.
+- Grocery store.
+- Village noticeboard.
+- Wooden benches.
+- A few houses.
+
+WEST
+- Main character's cottage.
+- Her private garden.
+- Vegetable patch.
+- Small greenhouse.
+- Wooden garden gate.
+
+EAST
+- River.
+- Wooden bridge.
+- Riverside picnic area.
+- Small watermill.
+- Duck pond.
+
+NORTH
+- Winding path into the forest.
+- Mushroom clearing.
+- Hidden woodland cottage.
+- Old stone well.
+- Small waterfall.
+
+SOUTH
+- Meadows.
+- Windmill.
+- Sheep pasture.
+- Wooden fences.
+- A distant railway station.
+
+The village should be designed as one coherent diorama. All areas should feel visually connected and geographically believable.
+
+Do not create disconnected floating scenes.
+
+Use natural elevation changes, winding paths, fences, vegetation and building placement to create a convincing sense of space.
+
+The entire village should be explorable, but compact enough that the player can comfortably walk from one end to another.
+
+---
+
+# 3. VISUAL DIRECTION AND ART STYLE
+
+This is one of the most important parts of the project.
+
+I want a handcrafted physical stop-motion aesthetic.
+
+## Material language
+
+Every surface should have subtle physical imperfections.
+
+Examples
+
+Buildings
+- Hand-painted plaster walls.
+- Slightly uneven edges.
+- Weathered wooden doors.
+- Small cracks in stone.
+- Handmade roof tiles.
+- Visible wood grain.
+
+Ground
+- Individual cobblestones.
+- Uneven dirt paths.
+- Tiny grass tufts.
+- Moss between stones.
+- Small scattered leaves.
+
+Plants
+- Sculpted leaves.
+- Individually shaped flowers.
+- Slightly irregular stems.
+- Handmade-looking flower pots.
+- Moss-covered rocks.
+
+Furniture and props
+- Fabric cushions.
+- Wooden tables.
+- Woven baskets.
+- Ceramic cups.
+- Paper notes.
+- Tiny books.
+- Metal watering cans.
+
+Use subtle roughness, bump and normal details where appropriate.
+
+Avoid
+- Perfectly smooth plastic surfaces.
+- Generic low-poly assets.
+- Excessively shiny materials.
+- Flat mobile-game textures.
+- Overly saturated colours.
+- Uniformly repeated buildings and props.
+
+The world should look tactile.
+
+## Colour palette
+
+Use a soft, earthy palette.
+
+Primary colours
+- Sage green.
+- Warm terracotta.
+- Cream.
+- Muted mustard.
+- Dusty rose.
+- Weathered brown.
+- Soft olive.
+- Faded blue.
+
+Environmental colours
+- Moss green.
+- Warm stone grey.
+- Pale sky blue.
+- Golden sunlight.
+- Muted forest green.
+
+The character should remain visually prominent without looking disconnected from the environment.
+
+## Scale and proportions
+
+The village should resemble a handcrafted miniature diorama.
+
+Use
+- Slightly exaggerated flowers.
+- Small crooked cottages.
+- Narrow paths.
+- Oversized mushrooms.
+- Tiny fences.
+- Detailed miniature furniture.
+
+Keep the character's proportions consistent with the existing model.
+
+Objects should be scaled around her height.
+
+The world should feel like a physical miniature set rather than a conventional large-scale game map.
+
+---
+
+# 4. ENVIRONMENT DESIGN INDIVIDUAL LOCATIONS
+
+Build the following locations with distinct identities.
+
+## A. The main character's cottage
+
+This is the emotional centre of the world.
+
+Exterior
+- Small cottage with an irregular stone foundation.
+- Cream-coloured walls.
+- Sage-green wooden shutters.
+- Terracotta roof tiles.
+- A small chimney with animated smoke.
+- Wooden front door.
+- Flower boxes under the windows.
+- A crooked mailbox.
+- A little garden path.
+- Wooden fence and gate.
+
+Garden
+- Vegetable patches.
+- Flower beds.
+- Watering can.
+- Wooden bench.
+- Small outdoor table.
+- A clothesline.
+- A sleeping cat.
+- A few fruit trees.
+
+Interior, if included in the first build
+- Cozy wooden kitchen.
+- Small fireplace.
+- Dining table.
+- Bookshelves.
+- A staircase.
+- Bedroom attic.
+- Sewing table.
+- Old photographs.
+- Handmade decorations.
+
+The cottage should feel inhabited.
+
+The player should be able to enter it eventually.
+
+## B. The village square
+
+This is the busiest location.
+
+Include
+- Central stone fountain.
+- Bakery with a striped awning.
+- Flower shop.
+- Tiny grocery store.
+- Wooden benches.
+- Village noticeboard.
+- Street lamps.
+- A bicycle.
+- Flower pots.
+- A small market stall.
+
+Add environmental activity
+- Fountain water animation.
+- Birds drinking water.
+- Shopkeeper performing idle animations.
+- A cat walking around.
+- Smoke from the bakery.
+- Flower petals blowing across the square.
+
+## C. The flower shop and greenhouse
+
+The flower shop should be visually beautiful.
+
+Include
+- Glass greenhouse.
+- Wooden workbench.
+- Terracotta pots.
+- Hanging plants.
+- Flower shelves.
+- Seed packets.
+- Gardening tools.
+- Small watering station.
+- A wooden sign.
+
+Flowers should have individual variations.
+
+Create subtle animations
+- Flowers gently swaying.
+- Butterflies flying around.
+- Leaves moving in the breeze.
+- Water droplets falling.
+- Bees visiting flowers.
+
+## D. The bakery
+
+A warm, welcoming little bakery.
+
+Include
+- Wooden counter.
+- Bread shelves.
+- Pastries.
+- Flour bags.
+- Ceramic jars.
+- Oven.
+- Window with warm lighting.
+- Small outdoor seating.
+
+Interactions
+- Pick up a bread basket.
+- Purchase or receive a pastry.
+- Place bread on the table.
+- Interact with the baker.
+- Observe the baking process.
+
+## E. The enchanted forest
+
+The forest should contrast with the village.
+
+It should feel slightly mysterious without becoming frightening.
+
+Include
+- Tall handmade trees.
+- Moss-covered stones.
+- Large mushrooms.
+- Ferns.
+- Twisted roots.
+- Fallen logs.
+- Tiny glowing flowers.
+- A narrow winding path.
+- Hidden clearings.
+- A small wooden door embedded in a tree.
+
+Create subtle magical elements
+- Floating pollen.
+- Tiny glowing particles.
+- Fireflies at dusk.
+- Unusual plants.
+- A mysterious light visible in the distance.
+
+The forest should encourage exploration.
+
+## F. The riverside
+
+Include
+- Flowing shallow stream.
+- Wooden bridge.
+- Pebbles.
+- Water plants.
+- Small ducks.
+- Reeds.
+- Wildflowers.
+- A picnic spot.
+- A little wooden boat.
+
+Interactions
+- Throw a pebble into the water.
+- Watch ripples form.
+- Feed ducks.
+- Sit beside the river.
+- Collect interesting stones.
+- Place a flower on the water and watch it float.
+
+## G. The old railway station
+
+A small abandoned countryside railway station.
+
+Include
+- Wooden platform.
+- Old station sign.
+- Vintage clock.
+- Benches.
+- Overgrown tracks.
+- A ticket booth.
+- Old luggage.
+- Posters.
+- A little waiting room.
+
+It should hint that there is a larger world beyond the village.
+
+Keep the train as a future feature if implementation complexity is too high.
+
+---
+
+# 5. CHARACTER INTEGRATION AND ANIMATION
+
+My existing puppet model is the main character.
+
+The character must look like she belongs physically inside this miniature world.
+
+Do not make her float, slide or move like a standard game avatar.
+
+## Character movement
+
+Implement
+- Natural walking.
+- Slightly slower strolling.
+- Running.
+- Turning.
+- Stopping.
+- Looking around.
+- Sitting.
+- Standing idle.
+- Interacting with objects.
+- Picking things up.
+- Putting objects down.
+
+If the rig allows it, implement
+- Head turns.
+- Eye direction.
+- Blinking.
+- Small facial expressions.
+- Arm movement.
+- Hand gestures.
+- Body leaning.
+
+## Stop-motion movement language
+
+The movement should resemble a carefully animated physical puppet.
+
+Use
+- Slightly stepped animation timing.
+- Expressive poses.
+- Small body movements.
+- Subtle head tilts.
+- Gentle changes in balance.
+- Small anticipation before movement.
+- Follow-through after movement.
+
+Do not simply lower the frame rate to make the animation look like stop motion.
+
+The animation should remain smooth and readable while retaining a handmade, deliberately posed quality.
+
+Use controlled animation sampling or stepped interpolation if appropriate.
+
+## Idle animations
+
+When the character is standing still, she should occasionally
+- Blink.
+- Look around.
+- Tilt her head.
+- Adjust her apron.
+- Brush her hair.
+- Look at nearby flowers.
+- Shift her weight.
+- Stretch her arms.
+
+Idle animations should have variation and should not repeat mechanically.
+
+## Contextual animations
+
+The character should behave differently depending on what she is doing.
+
+Examples
+
+Near flowers
+- She bends slightly to inspect them.
+- She gently touches a flower.
+- She smells it.
+
+Near a cat
+- She crouches.
+- Reaches out her hand.
+- Waits for the cat to approach.
+
+Near a door
+- She reaches for the handle.
+- Opens it.
+- Walks inside.
+
+Near a bench
+- She turns.
+- Sits down.
+- Lets her legs dangle.
+- Looks around.
+
+At the river
+- She crouches.
+- Picks up a pebble.
+- Throws it.
+- Watches the ripples.
+
+These animations should use proper transitions instead of abruptly switching poses.
+
+---
+
+# 6. PLAYER MOVEMENT AND CAMERA
+
+Use a comfortable third-person camera.
+
+The camera should feel cinematic and storybook-like rather than competitive or game-like.
+
+Recommended initial setup
+- Slightly elevated camera.
+- Three-quarter view.
+- Character remains visible.
+- Soft camera follow.
+- Smooth rotation.
+- Gentle damping.
+- Collision avoidance.
+- No abrupt camera snapping.
+
+The camera should frame both the character and the beautiful environment.
+
+## Camera behaviour
+
+When walking
+- Follow the character gently.
+- Keep a comfortable distance.
+- Avoid unnecessary movement.
+
+When entering a new location
+- Allow subtle cinematic camera adjustments.
+- Reveal important landmarks.
+
+When interacting
+- Slightly move closer to the character and object.
+- Frame the interaction naturally.
+
+When discovering something
+- Briefly direct attention towards it.
+- Use a gentle cinematic camera transition.
+
+Support
+- Keyboard movement.
+- Mouse camera control if appropriate.
+- Touch joystick and camera controls on mobile.
+
+Suggested controls
+- WASD  Arrow keys movement.
+- Shift run.
+- E interact.
+- Space jump if appropriate.
+- Esc close interaction or pause.
+
+Do not display all controls permanently.
+
+Show contextual hints only when useful.
+
+---
+
+# 7. INTERACTION SYSTEM
+
+The world must be interactive.
+
+I do not want the character to simply walk through a decorative environment.
+
+Create a reusable interaction system.
+
+Every interactable object should be able to define
+- Unique ID.
+- Display name.
+- Interaction type.
+- Interaction range.
+- Interaction prompt.
+- Animation to play.
+- Sound effect.
+- Result or state change.
+
+Use a central interaction manager rather than hardcoding interactions separately into every object.
+
+## Interaction examples
+
+### Flowers
+- Inspect a flower.
+- Pick it.
+- Collect it.
+- Smell it.
+- Place it in a basket.
+- Water a plant.
+
+### Household objects
+- Open doors.
+- Sit on chairs.
+- Read letters.
+- Open drawers.
+- Turn lamps on and off.
+- Inspect photographs.
+
+### Village objects
+- Ring the shop bell.
+- Read the noticeboard.
+- Interact with the fountain.
+- Buy something from the bakery.
+- Speak to villagers.
+
+### Animals
+- Pet cats.
+- Feed ducks.
+- Observe butterflies.
+- Watch birds.
+- Follow a wandering animal.
+
+### Environmental objects
+- Pick up stones.
+- Collect leaves.
+- Open gates.
+- Push a little wooden cart.
+- Sit beside the river.
+
+## Interaction feedback
+
+When an object is interactable
+- Show a small contextual prompt.
+- Highlight the object subtly.
+- Avoid large game-like outlines.
+- Play a soft interaction sound.
+
+When interacting
+- Play the appropriate character animation.
+- Temporarily control the character's movement.
+- Trigger the object's animation.
+- Restore normal movement afterward.
+
+Objects should have persistent states where appropriate.
+
+For example, a flower that has been picked should not instantly reappear.
+
+---
+
+# 8. DISCOVERY AND COLLECTIBLES
+
+Give the player reasons to explore.
+
+Introduce a collection system.
+
+Collectibles
+- Pressed flowers.
+- Feathers.
+- Interesting stones.
+- Old postcards.
+- Buttons.
+- Little shells.
+- Seed packets.
+- Photographs.
+- Tiny keepsakes.
+
+Every collectible should have
+- A unique name.
+- A small description.
+- A visual icon or miniature model.
+- A collection state.
+
+Create a small journal or scrapbook that the player can open.
+
+The scrapbook should feel like a physical notebook
+- Paper texture.
+- Handwritten-style headings.
+- Pressed flowers.
+- Small illustrations.
+- Collected photographs.
+- Short descriptions.
+
+Do not make this feel like a conventional RPG inventory.
+
+The goal is to create a charming record of discoveries.
+
+---
+
+# 9. VILLAGERS AND ANIMALS
+
+The village should feel populated.
+
+Add a small number of characters rather than filling the map with generic NPCs.
+
+Potential residents
+
+1. The old baker.
+2. The flower shop owner.
+3. A retired railway worker.
+4. A gardener.
+5. A child who plays near the fountain.
+
+Each villager should have
+- A distinct appearance.
+- An idle animation.
+- A small daily routine.
+- A few interaction responses.
+- A unique personality.
+
+Example routines
+- The baker prepares bread in the morning.
+- The gardener waters plants.
+- The shopkeeper arranges flowers.
+- The railway worker sits on the station bench.
+
+Animals
+- Village cats.
+- Ducks.
+- Butterflies.
+- Birds.
+- Bees.
+- Sheep in the meadow.
+
+Animals should have simple behaviour states
+- Idle.
+- Wander.
+- Eat.
+- Sleep.
+- React to the player.
+- Move away or approach.
+
+Start with simple believable behaviour rather than complex AI.
+
+---
+
+# 10. WORLD ANIMATION AND ATMOSPHERE
+
+The environment must always feel alive.
+
+Implement subtle ambient animation throughout the world.
+
+## Vegetation
+- Trees sway gently.
+- Grass moves in the breeze.
+- Flowers move slightly.
+- Leaves fall occasionally.
+- Small plants respond to wind.
+
+## Water
+- Animated river surface.
+- Fountain water.
+- Small ripples.
+- Reflections where practical.
+- Floating leaves.
+- Waterfall if performance allows.
+
+## Buildings
+- Chimney smoke.
+- Moving curtains.
+- Flickering lamps.
+- Opening doors.
+- Slight movement in hanging signs.
+
+## Ambient activity
+- Birds flying in the distance.
+- Butterflies.
+- Floating dust.
+- Falling flower petals.
+- Fireflies at night.
+
+All animations should be subtle.
+
+Avoid making every object move constantly.
+
+---
+
+# 11. TIME OF DAY AND WEATHER
+
+Implement an atmospheric environment system.
+
+Initially support
+
+### Morning
+- Cool, soft daylight.
+- Gentle mist.
+- Birds chirping.
+- Long shadows.
+
+### Afternoon
+- Warm sunlight.
+- Clear sky.
+- Active village.
+- Bright flowers.
+
+### Golden hour
+- Golden lighting.
+- Long shadows.
+- Warm windows.
+- Beautiful cinematic atmosphere.
+
+### Evening
+- Orange and pink sky.
+- Lamps begin turning on.
+- Warm interiors.
+- Crickets and evening birds.
+
+### Rain
+- Rainfall.
+- Wet-looking surfaces.
+- Puddles.
+- Window droplets.
+- Umbrellas if available.
+- Gentle rain ambience.
+
+Weather should transition gradually.
+
+Avoid sudden lighting changes.
+
+Implement the time system in a way that can later support seasonal changes
+- Spring flowers.
+- Summer meadows.
+- Autumn leaves.
+- Winter snow.
+
+Seasonal content can be a future milestone.
+
+---
+
+# 12. SOUND DESIGN
+
+Audio is essential to making this world feel real.
+
+Create layered environmental audio.
+
+Village square
+- Distant conversations.
+- Fountain.
+- Birds.
+- Shop bell.
+- Footsteps.
+
+Cottage
+- Fireplace.
+- Clock ticking.
+- Wooden floor creaks.
+- Wind outside.
+
+Forest
+- Birds.
+- Rustling leaves.
+- Insects.
+- Gentle wind.
+- Occasional mysterious sounds.
+
+Riverside
+- Flowing water.
+- Ducks.
+- Wind.
+- Pebbles splashing.
+
+Character
+- Footsteps that change based on the surface.
+- Cloth movement.
+- Object pickup sounds.
+- Door sounds.
+- Small interaction sounds.
+
+Use gentle, warm, whimsical background music.
+
+The music should not overpower the environmental sounds.
+
+Implement
+- Ambient sound zones.
+- Positional audio where useful.
+- Smooth volume transitions.
+- Audio settings for mute and volume.
+
+---
+
+# 13. UI AND EXPERIENCE DESIGN
+
+The interface should be minimal.
+
+The environment itself is the main attraction.
+
+Do not place large HUD elements on the screen.
+
+Initial interface
+- Minimal title screen.
+- Play  Explore option.
+- Small settings button.
+
+During exploration
+- Small interaction prompt.
+- Minimal collectible feedback.
+- Small journal button.
+- Optional settings access.
+
+Avoid
+- Health bars.
+- Large quest markers.
+- RPG-style inventory panels.
+- Large floating labels.
+- Excessive UI.
+- Constant control instructions.
+
+Use a warm paper-inspired UI aesthetic with subtle typography and illustrated details.
+
+The UI should feel like part of a storybook.
+
+---
+
+# 14. TECHNICAL ARCHITECTURE
+
+Build this as a maintainable project.
+
+Separate systems into logical modules.
+
+Suggested architecture
+
+src
+  core
+    Experience.js
+    Renderer.js
+    SceneManager.js
+    CameraController.js
+    AssetManager.js
+
+  world
+    VillageWorld.js
+    Terrain.js
+    Paths.js
+    Environment.js
+    WeatherSystem.js
+    DayNightSystem.js
+
+  locations
+    Cottage.js
+    VillageSquare.js
+    FlowerShop.js
+    Bakery.js
+    Forest.js
+    Riverside.js
+    RailwayStation.js
+
+  character
+    CharacterController.js
+    CharacterAnimator.js
+    CharacterInteractions.js
+    CharacterInput.js
+
+  interactions
+    InteractionManager.js
+    Interactable.js
+    InteractionRegistry.js
+
+  entities
+    Villager.js
+    Animal.js
+    Collectible.js
+
+  systems
+    AudioManager.js
+    JournalSystem.js
+    SaveSystem.js
+    AmbientAnimation.js
+
+  ui
+    Interface.js
+    InteractionPrompt.js
+    Journal.js
+    Settings.js
+
+  config
+    worldConfig.js
+    characterConfig.js
+    interactionConfig.js
+
+  assets
+    models
+    textures
+    audio
+    animations
+    fonts
+
+Adapt this structure to the existing project rather than forcing a complete rewrite.
+
+## Technical requirements
+
+- Use modular, reusable code.
+- Use GLTFGLB for 3D assets where appropriate.
+- Use AnimationMixer for imported character animation clips.
+- Use Raycaster or an equivalent approach for object interaction.
+- Use delta-time-based movement and animation.
+- Use proper asset loading and loading progress.
+- Use reusable materials and geometries.
+- Use instancing for repeated environmental objects when beneficial.
+- Use collision detection for buildings, fences and environmental obstacles.
+- Use persistent state for collected objects and world changes.
+- Implement responsive desktop and mobile layouts.
+- Handle window resizing.
+- Dispose of unused GPU resources correctly.
+
+Do not put the entire application into one giant JavaScript file.
+
+---
+
+# 15. PERFORMANCE AND OPTIMISATION
+
+The environment will contain many small objects.
+
+Optimise carefully.
+
+Priorities
+- Reuse materials.
+- Reuse geometries.
+- Instance repeated objects.
+- Use texture atlases where beneficial.
+- Use sensible texture resolutions.
+- Use LOD or simplified distant details when useful.
+- Use efficient shadows.
+- Avoid excessive real-time lights.
+- Avoid unnecessary draw calls.
+- Load distant or optional content progressively.
+- Avoid unnecessarily complex physics.
+
+The village should run comfortably on an average laptop and remain usable on modern mobile devices.
+
+Provide graceful quality settings.
+
+Do not sacrifice the handcrafted visual quality just to add more objects.
+
+---
+
+# 16. REFERENCES AND ART DIRECTION
+
+Use the following as references for different aspects. Do not copy their exact characters, locations or assets.
+
+### A. Stop-motion material and animation language
+
+Fantastic Mr. Fox
+- Handmade miniature environments.
+- Fabric and wood textures.
+- Deliberately posed character animation.
+- Warm autumnal palette.
+- Expressive environmental details.
+
+Wallace & Gromit
+- Tactile handmade props.
+- Charming physical environments.
+- Expressive puppet movement.
+- Small-scale visual storytelling.
+
+Coraline
+- Carefully constructed miniature environments.
+- Strong environmental atmosphere.
+- Interesting interior details.
+- Cinematic lighting.
+
+Use the softer countryside qualities, not Coraline's darker horror atmosphere.
+
+### B. Composition and colour
+
+Wes Anderson's The Grand Budapest Hotel
+- Carefully composed architecture.
+- Symmetrical framing.
+- Distinctive muted colour palettes.
+- Strong visual storytelling through props.
+
+Studio Ghibli countryside environments
+- Beautiful village streets.
+- Detailed gardens.
+- Peaceful rural atmosphere.
+- Environmental storytelling.
+- A sense of everyday life and wonder.
+
+Use these as broad visual references, not as instructions to imitate a particular art style.
+
+### C. Technical references
+
+Three.js
+httpsthreejs.orgdocs
+
+GLTFLoader
+httpsthreejs.orgdocspagesGLTFLoader.html
+
+AnimationMixer
+httpsthreejs.orgdocspagesAnimationMixer.html
+
+Raycaster
+httpsthreejs.orgdocspagesRaycaster.html
+
+Three.js post-processing
+httpsthreejs.orgmanualenpost-processing.html
+
+Blender
+httpsdocs.blender.orgmanualenlatest
+
+Blender glTF export
+httpsdocs.blender.orgmanualenlatestaddonsimport_exportscene_gltf2.html
+
+Study the relevant documentation before implementing the corresponding systems.
+
+---
+
+# 17. REQUIRED DEVELOPMENT SKILLS
+
+Use the following skill areas when planning and implementing the project.
+
+1. Three.js  WebGL development
+   - Scene construction.
+   - Lighting.
+   - Materials.
+   - Cameras.
+   - Asset loading.
+   - Performance optimisation.
+
+2. Blender and 3D asset integration
+   - GLBGLTF workflows.
+   - Rig inspection.
+   - Animation export.
+   - Material and texture inspection.
+   - Collision mesh preparation.
+
+3. Character animation
+   - Puppet animation.
+   - Animation blending.
+   - Idle variation.
+   - Contextual animation.
+   - Pose transitions.
+   - Stop-motion-inspired timing.
+
+4. Environment art
+   - Miniature architecture.
+   - Terrain.
+   - Foliage.
+   - Props.
+   - Material variation.
+   - Environmental composition.
+
+5. Interaction design
+   - Contextual interactions.
+   - Object state management.
+   - Interaction feedback.
+   - Discovery mechanics.
+   - Journal and collectible systems.
+
+6. Technical art
+   - Shader effects.
+   - Procedural materials.
+   - Lighting.
+   - Atmospheric effects.
+   - Post-processing.
+
+7. Sound design
+   - Ambient audio.
+   - Spatial audio.
+   - Environmental sound transitions.
+   - Interactive audio.
+
+8. Performance engineering
+   - Draw-call reduction.
+   - Instancing.
+   - Texture optimisation.
+   - LOD.
+   - Mobile optimisation.
+
+If Claude Code supports reusable skills, inspect available skills before implementation. Reuse relevant installed skills where appropriate. Do not assume a skill exists merely because it is listed in this brief.
+
+---
+
+# 18. DEVELOPMENT PHASES
+
+Do not attempt to build everything simultaneously.
+
+Develop and validate the project in stages.
+
+## PHASE 1 — Visual foundation
+
+Build
+- Three.js scene.
+- Camera.
+- Lighting.
+- Terrain.
+- Sky.
+- Main village composition.
+- Existing character integration.
+
+Goal
+A beautiful, explorable first view of the village.
+
+The character must stand naturally on the ground.
+
+## PHASE 2 — Village construction
+
+Build
+- Cottage.
+- Village square.
+- Bakery.
+- Flower shop.
+- Greenhouse.
+- Roads and paths.
+- Forest.
+- Riverside.
+- Railway station.
+
+Goal
+A connected and visually coherent village.
+
+## PHASE 3 — Character controller
+
+Implement
+- Walking.
+- Running.
+- Turning.
+- Idle animations.
+- Collision.
+- Camera following.
+
+Goal
+Natural puppet movement.
+
+## PHASE 4 — Interaction system
+
+Implement
+- Object detection.
+- Contextual prompts.
+- Picking up objects.
+- Doors.
+- Flowers.
+- Animals.
+- Benches.
+- Environmental interactions.
+
+Goal
+The world becomes playable and responsive.
+
+## PHASE 5 — Ambient life
+
+Implement
+- NPCs.
+- Animals.
+- Birds.
+- Environmental animation.
+- Wind.
+- Water.
+- Smoke.
+- Particles.
+
+Goal
+The village feels alive.
+
+## PHASE 6 — Story and discovery
+
+Implement
+- Collectibles.
+- Journal.
+- Small discoveries.
+- Hidden areas.
+- Character conversations.
+- Environmental storytelling.
+
+Goal
+Give players a reason to explore.
+
+## PHASE 7 — Atmosphere and polish
+
+Implement
+- Daynight.
+- Weather.
+- Sound.
+- Cinematic transitions.
+- Post-processing.
+- Visual optimisation.
+
+Goal
+Deliver the feeling of a finished animated storybook world.
+
+---
+
+# 19. IMPORTANT CREATIVE CONSTRAINTS
+
+These rules should guide every design and development decision.
+
+1. The character is the protagonist. The environment must complement her rather than overpower her.
+
+2. Everything should look handmade. Avoid generic game assets and sterile procedural environments.
+
+3. Do not build a huge empty open world. Build a compact, dense and detailed village.
+
+4. Every location should have a visual identity and a reason to exist.
+
+5. Interactions should feel physical. If the character picks up a flower, her body should bend and her hand should reach it.
+
+6. Animations should feel expressive, not robotic.
+
+7. Environmental animation should be subtle and believable.
+
+8. Avoid excessive UI. Let the world communicate through visual details.
+
+9. Do not use placeholders in the final experience when suitable assets already exist.
+
+10. Do not invent replacement assets for my existing character.
+
+11. Do not sacrifice architecture and maintainability for quick visual hacks.
+
+12. Do not mark a feature complete unless it actually works.
+
+13. Do not build all locations as isolated scenes. Maintain a coherent connected world.
+
+14. Prioritise visual quality and atmosphere over the number of features.
+
+---
+
+# 20. FINAL EXPECTED EXPERIENCE
+
+When someone opens the website, they should feel as if they have entered a tiny handcrafted countryside world.
+
+They should see
+- A beautiful village.
+- Warm sunlight.
+- Detailed little cottages.
+- A winding cobblestone path.
+- Flowers and trees.
+- A little fountain.
+- Smoke rising from chimneys.
+- A peaceful countryside atmosphere.
+
+Our puppet character should be standing somewhere in this world.
+
+The player can take control of her, explore the village, interact with objects, meet its residents, collect little things and discover hidden corners.
+
+There should be no pressure to complete objectives.
+
+The joy should come from simply existing and exploring inside this little world.
+
+The experience should feel like a living stop-motion storybook.
+
+## YOUR FIRST TASK
+
+Start by auditing the current project and its assets.
+
+Then give me
+1. An asset inventory.
+2. A technical implementation plan.
+3. A world layout plan.
+4. A list of animation clips required for my existing puppet.
+5. A list of additional assets needed.
+6. A development roadmap with dependencies.
+
+After the audit, begin Phase 1.
+
+Build a visually polished first slice before expanding the entire world.
+
+I would rather have one extraordinarily beautiful, detailed and interactive village square with the character working perfectly than an enormous unfinished village.
+
+Keep the architecture extensible so every subsequent phase can build on the previous one without requiring a rewrite.
