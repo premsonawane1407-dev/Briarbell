@@ -179,7 +179,9 @@ export class Story {
         stand: exit,
         fresh: () => !journal.found('p-bench'),
         run: async () => {
-          await heroine.sit(b.seat.x, b.seat.z, exit)
+          // the 3D doll sits a little further back on the seat (her legs stretch out along it)
+          const back = heroine.doll.faces3D ? 0.08 : 0
+          await heroine.sit(b.seat.x - f.x * back, b.seat.z - f.z * back, exit)
           // from the front of the bench, so the view is of her and what she is looking at, not the back of the slats
           this.c.camera.turnTo(b.ry, 0.38)
           this.find('p-bench')

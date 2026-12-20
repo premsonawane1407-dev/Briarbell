@@ -1,5 +1,7 @@
 /** What the village remembers between visits. Small, versioned, forgiving of anything missing or broken. */
 export interface Settings {
+  /** Which body she wears: the flat paper doll or the felt 3D doll. */
+  character: '2d' | '3d'
   volume: number
   music: number
   quality: 'auto' | 'low' | 'medium' | 'high'
@@ -23,7 +25,7 @@ export interface SaveData {
 
 const KEY = 'little-things-village/save'
 
-export const DEFAULT_SETTINGS: Settings = { volume: 0.7, music: 0.5, quality: 'auto', cadence: 'handmade', calm: false, autoTime: false, weather: 'clear', mood: 'afternoon' }
+export const DEFAULT_SETTINGS: Settings = { character: '3d', volume: 0.7, music: 0.5, quality: 'auto', cadence: 'handmade', calm: false, autoTime: false, weather: 'clear', mood: 'afternoon' }
 
 const fresh = (): SaveData => ({ v: 1, found: {}, flags: {}, pos: null, playSeconds: 0, settings: { ...DEFAULT_SETTINGS } })
 

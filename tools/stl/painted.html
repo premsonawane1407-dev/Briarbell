@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>3D heroine viewer (development tool)</title>
+    <style>html,body{margin:0;background:#cfd8cc;overflow:hidden}canvas{display:block}</style>
+  </head>
+  <body>
+    <script type="module">
+      // Development tool: shows the built GLB from several sides, optionally with a pose.
+      // ?file=/character3d/heroine.glb &views=pz,nz,px  &pose=walk|armsup|none
+      import * as THREE from 'three'
+      import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+      const q = new URLSearchParams(location.search)
+      const file = q.get('file') ?? '/character3d/heroine.glb'
+      const views = (q.get('views') ?? 'pz,nz,px').split(',')
+      const W = innerWidth, H = innerHeight
+      const r = new THREE.WebGLRenderer({ antialias: true })
+      r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(W, H); r.setScissorTest(true); r.setClearColor('#d8e0d2')
+      r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.0
+      document.body.appendChild(r.domElement)
+      const scene = new THREE.Scene()
+      scene.add(new THREE.HemisphereLight('#dfeaff', '#9a9a6a', 1.5))
+      const d = new THREE.DirectionalLight('#fff0d4', 2.6); d.position.set(3, 6, 5); scene.add(d)
+      const gltf = await new GLTFLoader().loadAsync(file)
+      const root = gltf.scene; scene.add(root)
+      const bones = {}; root.traverse((o) => { if (o.isBone) bones[o.name] = o })
+      window.__bones = bones; window.__root = root; window.__gltf = gltf
+      if (q.get('skel')) { const sh = new THREE.SkeletonHelper(root); sh.material.depthTest = false; sh.material.linewidth = 2; scene.add(sh); root.traverse((o) => { if (o.isSkinnedMesh) o.material.transparent = true, o.material.opacity = 0.55 }) }
+      const pose = q.get('pose')
+      if (pose === 'armsup') { bones.UpperArmA.rotation.z = -1.2; bones.UpperArmB.rotation.z = 1.2; bones.ThighA.rotation.x = -0.5; bones.ShinA.rotation.x = 0.9; bones.Head.rotation.y = 0.5 }
+      if (pose === 'walk') { bones.ThighA.rotation.x = -0.5; bones.ThighB.rotation.x = 0.5; bones.ShinA.rotation.x = 0.4; bones.UpperArmA.rotation.x = 0.5; bones.UpperArmB.rotation.x = -0.5 }
+      const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 50)
+      const pos = { pz: [0, 0.6, 5], nz: [0, 0.6, -5], px: [5, 0.6, 0], nx: [-5, 0.6, 0], q: [3.2, 1.0, 3.8], hz: [0, 0.99, 5], hq: [2.2, 1.05, 3.2] }
+      const zoom = { hz: 0.28, hq: 0.28, c: Number(q.get('z') ?? 0.2) }
+      // ?c=x,y,z  a custom close-up looking at that point from the front (+z) or the back (?back=1)
+      const c = (q.get('c') ?? '0,0.7,0').split(',').map(Number)
+      pos.c = [c[0], c[1], q.get('back') ? -5 : 5]
+      function draw() {
+        r.clear()
+        // views go side by side on a wide window, one above the other on a tall one
+        const tall = H > W
+        const cw = tall ? W : W / views.length, ch = tall ? H / views.length : H
+        views.forEach((v, j) => {
+          const aspect = cw / ch; const hh = (zoom[v] ?? 0.62); cam.left = -hh * aspect; cam.right = hh * aspect; cam.top = hh; cam.bottom = -hh; cam.updateProjectionMatrix()
+          cam.position.set(...pos[v]); cam.lookAt(v === 'c' ? c[0] : 0, v === 'c' ? c[1] : v[0] === 'h' ? 0.99 : 0.56, 0)
+          const x = tall ? 0 : j * cw, y = tall ? (views.length - 1 - j) * ch : 0
+          r.setViewport(x, y, cw, ch); r.setScissor(x, y, cw, ch)
+          r.render(scene, cam)
+        })
+      }
+      window.__draw = draw; draw(); window.__done = true
+    </script>
+  </body>
+</html>

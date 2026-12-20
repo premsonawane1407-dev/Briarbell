@@ -262,6 +262,7 @@ export class UI {
       <div class="panel">
         <button class="close" aria-label="Close settings">✕</button>
         <h2>Settings</h2>
+        <label>Character <select data-k="character"><option value="3d">Felt doll (3D)</option><option value="2d">Paper doll (2D)</option></select></label>
         <label>Sound <input type="range" min="0" max="1" step="0.05" data-k="volume"></label>
         <label>Music <input type="range" min="0" max="1" step="0.05" data-k="music"></label>
         <label>Time of day

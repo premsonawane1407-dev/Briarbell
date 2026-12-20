@@ -2,10 +2,10 @@ import { Scene } from 'three'
 import { Clock } from './Clock'
 import { CameraController } from './CameraController'
 import { Input } from './Input'
-import { defaultQuality, QUALITY, type QualityName } from './Quality'
+import { QUALITY, resolveQuality, type QualityName } from './Quality'
 import { Renderer } from './Renderer'
 import { Globals } from './Globals'
-import { AssetManager, type CharacterAssets } from './AssetManager'
+import { AssetManager, type CharacterAssets, type Heroine3DAssets } from './AssetManager'
 import { InteractionManager } from './Interactions'
 import { initMaterials } from '../art/materials'
 import { clamp } from '../art/noise'
@@ -13,6 +13,8 @@ import { Environment } from '../world/Environment'
 import { Terrain } from '../world/Terrain'
 import { WorldContext } from '../world/WorldContext'
 import { PaperDoll } from '../character/PaperDoll'
+import { Doll3D } from '../character/Doll3D'
+import type { Doll } from '../character/Doll'
 import { CharacterController } from '../character/CharacterController'
 import { buildVillage, type VillageInfo } from '../world/Village'
 import { riverDistance } from '../world/heightfield'
@@ -36,7 +38,13 @@ export class Experience {
   readonly world: WorldContext
   readonly env: Environment
   readonly heroine: CharacterController
-  readonly doll: PaperDoll
+  /** The body she wears now (swappable: see setCharacter). */
+  doll!: Doll
+  private readonly doll2d: PaperDoll
+  private doll3d: Doll3D | null = null
+  private characterKind: '2d' | '3d' = '2d'
+  private assets3d: Heroine3DAssets | null
+  private assets: AssetManager
   readonly village: VillageInfo
   readonly life: Life
   readonly audio = new AudioSystem()
@@ -52,13 +60,14 @@ export class Experience {
   private stride = 0
   private saveTimer = 0
 
-  private constructor(canvas: HTMLCanvasElement, assets: CharacterAssets, svc: Services) {
+  private constructor(canvas: HTMLCanvasElement, assets: CharacterAssets, svc: Services, am: AssetManager, assets3d: Heroine3DAssets | null) {
+    this.assets = am
+    this.assets3d = assets3d
     this.save = svc.save
     this.journal = svc.journal
     this.ui = svc.ui
     const s = this.save.data.settings
-    const forced = new URLSearchParams(location.search).get('q')
-    this.quality = forced === 'low' || forced === 'medium' || forced === 'high' ? forced : s.quality !== 'auto' ? s.quality : defaultQuality()
+    this.quality = resolveQuality(s.quality)
     const q = QUALITY[this.quality]
     initMaterials()
     this.input = new Input(canvas)
@@ -71,9 +80,16 @@ export class Experience {
     this.world.add(this.world.terrain.mesh)
     this.village = buildVillage(this.world, q)
 
-    this.doll = new PaperDoll(assets)
+    this.doll2d = new PaperDoll(assets)
+    this.doll = this.doll2d
+    if (assets3d && s.character === '3d') {
+      this.doll3d = new Doll3D(assets3d.gltf, assets3d.meta, assets3d.plates)
+      this.doll = this.doll3d
+      this.characterKind = '3d'
+    }
     this.scene.add(this.doll.root, this.doll.contactShadow)
     this.heroine = new CharacterController(this.doll, this.world, this.input, this.camera)
+    this.heroine.setDoll(this.doll)
     this.camera.setOccluders(this.world.occluders)
     this.camera.snapTo(this.heroine.focus, 0)
 
@@ -98,10 +114,13 @@ export class Experience {
     const assets = new AssetManager()
     assets.onProgress(onProgress)
     const character = await assets.loadCharacter()
+    // the felt 3D doll is loaded up front if that is what she wore last time (a failure just means the paper doll)
+    const want3d = svc.save.data.settings.character === '3d'
+    const heroine3d = want3d ? await assets.loadHeroine3D(resolveQuality(svc.save.data.settings.quality) === 'low').catch((err) => { console.warn(err); return null }) : null
     // give the browser a frame to paint the loading bar before the (synchronous) building of the world
     onProgress(0.9)
     await new Promise((r) => setTimeout(r, 30))
-    return new Experience(canvas, character, svc)
+    return new Experience(canvas, character, svc, assets, heroine3d)
   }
 
   /** The player pressed Begin (or Continue): sound may start now, and she is let go. */
@@ -119,7 +138,31 @@ export class Experience {
     if (!resume) setTimeout(() => void this.ui.speak('', ['Somewhere between the bakery and the river there is a village small enough to know by heart.', 'You have a pocket, a scrapbook, and nowhere you have to be.']), 1200)
   }
 
+  /** Dress her as the paper doll or the felt 3D doll, now. The 3D assets are fetched the first time they are wanted. */
+  async setCharacter(kind: '2d' | '3d') {
+    if (kind === this.characterKind) return
+    if (kind === '3d' && !this.doll3d) {
+      try {
+        this.assets3d ??= await this.assets.loadHeroine3D(this.quality === 'low')
+        this.doll3d = new Doll3D(this.assets3d.gltf, this.assets3d.meta, this.assets3d.plates)
+      } catch (err) {
+        console.warn(err)
+        this.ui.toast('The felt doll could not be loaded', 'She stays a paper doll for now.', '📄')
+        return
+      }
+    }
+    const next: Doll = kind === '3d' ? this.doll3d! : this.doll2d
+    const prev = this.doll
+    this.scene.remove(prev.root, prev.contactShadow)
+    this.scene.add(next.root, next.contactShadow)
+    this.doll = next
+    this.characterKind = kind
+    this.heroine.setDoll(next)
+    this.heroine.show(this.clock, this.boil)
+  }
+
   applySettings(s: Settings) {
+    if (this.heroine) void this.setCharacter(s.character)
     this.audio.setVolumes(s.volume, s.music)
     this.clock.cadence = s.cadence
     this.boil = !s.calm

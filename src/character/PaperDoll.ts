@@ -6,8 +6,8 @@ import { feltBump } from '../art/textures'
 import type { CharacterAssets } from '../core/AssetManager'
 import { CHANNELS, DOLL_SCALE, FACES, SK, type FaceId, type Pose } from './dollSpec'
 
-/** Small per-step imperfections: the "boil" of hand-moved paper. Angles in radians, offsets in doll pixels. */
-export interface Boil { angle: number; offset: number; seed: number }
+import type { Boil, Doll } from './Doll'
+export type { Boil }
 
 interface PieceOpts {
   /** Height in doll pixels; the width follows the picture. */
@@ -43,7 +43,8 @@ let blobTex: CanvasTexture | null = null
  * rotating it swings the piece as a real pinned card would. The animator gives this a Pose; this applies it. She is flat and faces
  * the camera, and turns like a card on its stick (see `twist`). Nothing about her art is altered.
  */
-export class PaperDoll {
+export class PaperDoll implements Doll {
+  readonly faces3D = false
   /** Put this in the scene; its position is her feet on the ground. */
   readonly root = new Group()
   /** Scaled from doll pixels to world units. */

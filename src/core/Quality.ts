@@ -24,6 +24,13 @@ export const QUALITY: Record<QualityName, QualitySpec> = {
   high: { pixelRatio: 2, shadowMap: 4096, shadowExtent: 34, terrainSegments: 300, maskRes: 2048, grassTufts: 11000, cobbles: 3600, flowers: 1800, trees: 1, post: true, msaa: 4, tiltShift: true, particles: 1 },
 }
 
+/** The preset in force: ?q= in the address, else her saved choice, else the device's default. */
+export function resolveQuality(saved: 'auto' | QualityName = 'auto'): QualityName {
+  const forced = new URLSearchParams(location.search).get('q')
+  if (forced === 'low' || forced === 'medium' || forced === 'high') return forced
+  return saved !== 'auto' ? saved : defaultQuality()
+}
+
 export function defaultQuality(): QualityName {
   const q = new URLSearchParams(location.search).get('q')
   if (q === 'low' || q === 'medium' || q === 'high') return q

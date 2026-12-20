@@ -177,6 +177,7 @@ export class InteractionManager {
         if (!ok) return
       }
       if (i.available && !i.available()) return
+      if (i !== this.getUp) this.heroine.faceToward(i.x, i.z)
       await i.run()
     } finally {
       this.busy = false

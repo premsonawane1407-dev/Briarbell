@@ -39,19 +39,19 @@ Add `?q=low`, `?q=medium` or `?q=high` to force a quality preset (otherwise: hig
 * Open the cottage gate (the cat can only wander out once you have), knock on the door, read the noticeboard, sit on any bench.
 * Cross the bridge, watch the ducks, stand near the windmill, wave at the afternoon train.
 * Everything you find goes into a **scrapbook journal** (32 entries over five pages). Progress and your position are saved in the browser.
-* Settings: sound and music volume, time of day (or let the day pass), rain, motion cadence (15/12 per second or smooth), calm mode (no wobble or camera drift), detail.
+* Settings: **character** (the felt 3D doll, or the original paper doll), sound and music volume, time of day (or let the day pass), rain, motion cadence (15/12 per second or smooth), calm mode (no wobble or camera drift), detail.
 
 ## Notes for developers
 
 * `src/world/Village.ts` builds the world; `src/systems/Story.ts` registers every interaction and every line of dialogue; `src/systems/Journal.ts` is the list of collectibles.
 * Dev only: open the console and run `village.audit()` — it floods outward from the spawn point and lists any interaction or neighbour she cannot walk up to.
 * `village.advance(seconds)` runs the simulation by hand (useful in a hidden tab, where the browser throttles animation).
-* The character comes from `public/character/` (cut from the OC pack by `tools/oc/*.mjs`). Nothing else is a binary asset: textures are painted and sounds are synthesised at start-up.
+* The paper doll comes from `public/character/` (cut from the OC pack by `tools/oc/*.mjs`); the 3D doll from `public/character3d/` (built from a sculpt and the doll's photograph by `npm run assets3d`). Nothing else is a binary asset: textures are painted and sounds are synthesised at start-up.
 * See `docs/PROJECT_AUDIT.md` for the asset inventory, plan, layout, clip list, missing assets and roadmap.
 
 ## Known limitations (honest list)
 
-* The heroine is a **front-facing paper doll**: she turns like a card, she has no true side or back view yet. That needs new character art.
+* The paper doll is flat and front-facing (she turns like a card). The felt 3D doll (the default; see `docs/CHARACTER_3D.md`) has every angle, but no skirt or hair motion of its own yet, and its back is painted by rules rather than from art.
 * Held items (a flower, a pastry) appear as toasts and journal entries, not in her hand.
 * Neighbours are code-built felt figures with a handful of lines each; they do not walk beyond Mrs. Hollis's laps.
 * Sound is synthesised (functional, not final). Nothing has been tested with real speakers or a gamepad.

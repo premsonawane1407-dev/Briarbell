@@ -50,6 +50,8 @@ export class DollAnimator {
   private hairV = 0
   private lastLat = 0
   face: FaceId = 'gentle'
+  /** A 3D body does its own stride (real swing forward and back), so the card-only parts of the walk (scissoring across the screen, the waddle, the card turn) are left out. */
+  mode3d = false
   /** The mood she returns to between gestures. */
   mood: FaceId = 'gentle'
   private blinkIn = 2.4
@@ -57,6 +59,9 @@ export class DollAnimator {
   private moodHold = 0
   private moodOverride: FaceId | null = null
 
+  get stridePhase() { return this.phase }
+  get walkWeight() { return this.walkW }
+  get runWeight() { return this.runW }
   get busy() { return !!this.cur }
   get playing() { return this.cur?.clip.name ?? null }
   get seatedClip() { return !!this.cur && this.cur.clip.hold === true && this.cur.clip.name === 'sitIdle' }
@@ -121,34 +126,35 @@ export class DollAnimator {
     b.wrB = 0.05
 
     // walking: the legs swing across the screen the way she travels, and each foot lifts in turn
-    const reach = (0.34 + 0.2 * run) * w
-    const lift = (0.62 + 0.55 * run) * w
+    const k3 = this.mode3d ? 0 : 1 // 1 for the card, 0 for the 3D body
+    const reach = (0.34 + 0.2 * run) * w * k3
+    const lift = (0.62 + 0.55 * run) * w * k3
     const across = this.lat
     const dA = across * reach * Math.cos(this.phase)
     const dB = -across * reach * Math.cos(this.phase)
     // outward hip angle for "foot to the right" is -d on the left leg, +d on the right
-    b.hpA += -dA + (-0.05 - 0.07 * run) * w * liftA
-    b.hpB += dB + (-0.05 - 0.07 * run) * w * liftB
+    b.hpA += -dA + (-0.05 - 0.07 * run) * w * liftA * k3
+    b.hpB += dB + (-0.05 - 0.07 * run) * w * liftB * k3
     b.knA += lift * liftA
     b.knB += lift * liftB
-    b.anA += (-0.35 * liftA) * w
-    b.anB += (-0.35 * liftB) * w
+    b.anA += (-0.35 * liftA) * w * k3
+    b.anB += (-0.35 * liftB) * w * k3
     // a toddler's waddle: the pelvis moves over the standing foot, the shoulders answer
-    const sideShift = (12 + 6 * run) * w
+    const sideShift = (12 + 6 * run) * w * k3
     b.sway += s * sideShift * -1
-    b.lean += s * 0.05 * w
-    b.hop += bounce * (5 + 9 * run) * w
-    b.squash += run * 0.1 * w + Math.abs(this.depth) * 0 * w
-    b.headTilt += -s * 0.035 * w
-    b.headNod += (this.depth < 0 ? -1 : 0) * 0 + bounce * -2 * w
+    b.lean += s * 0.05 * w * k3
+    b.hop += bounce * (5 + 9 * run) * w * k3
+    b.squash += run * 0.1 * w * k3
+    b.headTilt += -s * 0.035 * w * k3
+    b.headNod += bounce * -2 * w * k3
     // arms swing a little against the legs
-    const swing = (0.16 + 0.34 * run) * w
+    const swing = (0.16 + 0.34 * run) * w * k3
     b.shA += swing * -s
     b.shB += swing * s
-    b.elA += (0.12 + 0.55 * run) * w
-    b.elB += (0.12 + 0.55 * run) * w
+    b.elA += (0.12 + 0.55 * run) * w * k3
+    b.elB += (0.12 + 0.55 * run) * w * k3
     // card turn about the vertical: she angles toward the way she is going
-    b.twist = -this.lat * 0.5 * w
+    b.twist = -this.lat * 0.5 * w * k3
     // pinafore and hair: swing against movement across the screen and with each footfall
     const move = clamp(this.latVel * 0.05, -1, 1)
     this.hairV = damp(this.hairV, clamp(-this.lat * 0.5 * w + move, -1, 1), 7, dt)

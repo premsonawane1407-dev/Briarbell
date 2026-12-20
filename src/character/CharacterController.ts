@@ -9,7 +9,7 @@ import { WORLD } from '../config/worldConfig'
 import { findPath, type P2 } from '../core/Pathfinding'
 import { CLIPS, IDLE_CHOICES, sideClip, type Clip } from './clips'
 import { DollAnimator } from './DollAnimator'
-import type { PaperDoll, Boil } from './PaperDoll'
+import type { Boil, Doll } from './Doll'
 
 export type Mode = 'free' | 'auto' | 'busy' | 'seated' | 'locked'
 
@@ -55,9 +55,25 @@ export class CharacterController {
   private moveDirY = 0
   speedNow = 0
   private lastAction = 0
+  /** Which way the 3D body faces: a world yaw, 0 = south (+z). The paper doll ignores it and faces the camera. */
+  facing = 0
+  private faceTarget: { x: number; z: number; until: number } | null = null
+  private seatFacing: number | null = null
+  private time = 0
 
-  constructor(readonly doll: PaperDoll, private world: WorldContext, private input: Input, private camera: CameraController) {
+  constructor(public doll: Doll, private world: WorldContext, private input: Input, private camera: CameraController) {
     this.teleport(WORLD.spawn.x, WORLD.spawn.z)
+  }
+
+  /** Swap the body (paper doll or 3D). */
+  setDoll(d: Doll) {
+    this.doll = d
+    this.animator.mode3d = d.faces3D
+  }
+
+  /** Turn toward something for a while (the thing she is about to pick, pet, read or talk to). */
+  faceToward(x: number, z: number, seconds = 5) {
+    this.faceTarget = { x, z, until: this.time + seconds }
   }
 
   get moving() { return this.speedNow > 0.1 }
@@ -118,6 +134,7 @@ export class CharacterController {
     this.mode = 'busy'
     this.vel.set(0, 0, 0)
     this.exitTo = exit ?? null
+    this.seatFacing = exit ? Math.atan2(exit.x - x, exit.z - z) : null
     this.pos.x = x; this.pos.z = z
     const settled = this.animator.play(CLIPS.sitDown, { replace: true })
     await settled
@@ -130,6 +147,7 @@ export class CharacterController {
     await new Promise<void>((r) => { const w = () => (this.animator.busy ? setTimeout(w, 30) : r()); w() })
     this.mode = 'busy'
     this.exiting = true
+    this.seatFacing = null
     await this.animator.play(CLIPS.standUp, { replace: true })
     this.exiting = false
     if (this.exitTo) { this.pos.x = this.exitTo.x; this.pos.z = this.exitTo.z; this.exitTo = null }
@@ -141,6 +159,7 @@ export class CharacterController {
   /* ----------------------------------------------------------------- frame */
   update(dt: number, clock: Clock) {
     this.lastAction += dt
+    this.time += dt
     const inputMag = Math.hypot(this.input.move.x, this.input.move.y)
 
     // the player can always take over: any move input cancels an auto-walk, a held pose, or a seat
@@ -248,6 +267,17 @@ export class CharacterController {
       }
     } else if (this.speedNow > 0.05) this.idleFor = 0
 
+    // which way the 3D body faces: where she is going; what she is dealing with; the front of the bench; or, after a while standing, a little toward the camera
+    if (this.doll.faces3D) {
+      const going = this.speedNow > 0.3 && this.mode !== 'seated'
+      let want = this.facing
+      if (this.mode === 'seated' && this.seatFacing !== null) want = this.seatFacing
+      else if (going) { want = Math.atan2(this.vel.x, this.vel.z); this.faceTarget = null }
+      else if (this.faceTarget && this.time < this.faceTarget.until) want = Math.atan2(this.faceTarget.x - this.pos.x, this.faceTarget.z - this.pos.z)
+      else if (this.mode === 'free' && !this.animator.busy && this.idleFor > 3) want = this.camera.yaw + 0.45
+      this.facing = dampAngle(this.facing, want, going ? 10 : 4.5, dt)
+    }
+
     // she stands in sun or shade
     const inShade = this.world.inShade(this.pos.x, this.pos.y + 0.5, this.pos.z)
     this.shade = damp(this.shade, inShade ? 0.72 : 1, 3, dt)
@@ -284,6 +314,8 @@ export class CharacterController {
     const doll = this.doll
     if (clock.stepNow || clock.cadence === 'smooth') {
       const boil: Boil | null = boilOn && clock.cadence !== 'smooth' ? { angle: 0.008, offset: 1.1, seed: clock.stepIndex * 0.37 } : null
+      doll.setLocomotion?.(this.animator.stridePhase, this.animator.walkWeight, this.animator.runWeight)
+      doll.setFacing?.(this.facing)
       doll.apply(pose, boil, 1 + pose.breath * 0.009)
       doll.setFace(this.animator.face)
       this.shownPos.copy(this.pos)

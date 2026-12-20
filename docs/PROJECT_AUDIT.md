@@ -103,7 +103,7 @@ Built (`src/character/clips.ts`, `DollAnimator.ts`) — all front-view paper-dol
 * **Idle variations** (weighted random after standing still): look around, tilt head, shift weight, adjust apron, brush hair, stretch, curious, look at flowers.
 * Each clip has anticipation, a hold, follow-through and **named events** that gameplay hangs on (`grasp`, `taken`, `touch`, `stroke`, `ring`, `toggle`, `receive`).
 
-Not built — needs new character art first (see 5): side and back views, so she can turn to walk *away* from the camera or across it as a true profile; sweeping/hugging/carrying poses; a proper "hold an object in hand" system (flower, pastry) beyond the prompt toasts.
+Done since, as an option: **a 3D felt doll** with a real stride, every viewing angle and the same gestures and faces (see `docs/CHARACTER_3D.md`). The paper doll still lacks side and back views; sweeping/hugging/carrying poses; a proper "hold an object in hand" system (flower, pastry) beyond the prompt toasts.
 
 ---
 

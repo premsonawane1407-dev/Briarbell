@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>STL viewer (development tool)</title>
+    <style>html,body{margin:0;background:#cfd8cc;overflow:hidden}canvas{display:block}</style>
+  </head>
+  <body>
+    <script type="module">
+      // Development tool: shows the raw STL figures from three sides, to judge them before they are processed.
+      // ?files=1,2  &views=front,back,side
+      import * as THREE from 'three'
+      import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js'
+      const q = new URLSearchParams(location.search)
+      const files = (q.get('files') ?? '1,2').split(',')
+      const views = (q.get('views') ?? 'pz,nz,px').split(',')
+      const W = innerWidth, H = innerHeight
+      const r = new THREE.WebGLRenderer({ antialias: true })
+      r.setSize(W, H); r.setScissorTest(true); r.setClearColor('#cfd8cc')
+      document.body.appendChild(r.domElement)
+      const scene = new THREE.Scene()
+      scene.add(new THREE.HemisphereLight('#ffffff', '#8a8f80', 1.6))
+      const d = new THREE.DirectionalLight('#fff4e0', 2.2); d.position.set(3, 5, 6); scene.add(d)
+      const loader = new STLLoader()
+      const meshes = []
+      for (const f of files) {
+        const geo = await loader.loadAsync(`/references/model/${f}.stl`)
+        geo.rotateX(-Math.PI / 2) // the files stand on Z; the scene stands on Y
+        geo.computeBoundingBox(); const c = geo.boundingBox.getCenter(new THREE.Vector3()); geo.translate(-c.x, -geo.boundingBox.min.y - 49, -c.z)
+        geo.computeVertexNormals()
+        const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: '#d9cdb8', roughness: 0.9 }))
+        scene.add(m); m.visible = false; meshes.push(m)
+      }
+      const cols = views.length, rows = files.length
+      const cam = new THREE.OrthographicCamera(-30, 30, 56, -56, 1, 500)
+      const pos = { pz: [0, 0, 200], nz: [0, 0, -200], px: [200, 0, 0], nx: [-200, 0, 0] }
+      function draw() {
+        r.clear()
+        files.forEach((f, i) => views.forEach((v, j) => {
+          meshes.forEach((m, k) => (m.visible = k === i))
+          const cw = W / cols, ch = H / rows
+          const aspect = cw / ch; const hh = 54; cam.left = -hh * aspect; cam.right = hh * aspect; cam.top = hh; cam.bottom = -hh; cam.updateProjectionMatrix()
+          cam.position.set(...pos[v]); cam.lookAt(0, 0, 0)
+          r.setViewport(j * cw, (rows - 1 - i) * ch, cw, ch); r.setScissor(j * cw, (rows - 1 - i) * ch, cw, ch)
+          r.render(scene, cam)
+        }))
+      }
+      draw(); window.__draw = draw; window.__done = true
+    </script>
+  </body>
+</html>
